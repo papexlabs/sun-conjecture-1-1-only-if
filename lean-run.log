@@ -1,0 +1,89 @@
+=== sun-conjecture-1-1-only-if, run of 2026-12-02 13:43:03 UTC, Mac (arm64)
+--- lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+--- lean-toolchain
+leanprover/lean4:v4.33.1
+--- Mathlib revision (lake-manifest.json)
+0df444a360eaa60ab8c11dca51a86af692955474
+--- command: lake env lean -DwarningAsError=true Spec.lean
+have this :=
+  ¬∀ (a : ℕ → ℤ) (b c m : ℤ) (r : ℕ) (d : ℕ → ℕ),
+      let w := fun k => (↑b * ↑k + ↑c) * ↑(a k) / ↑m ^ k;
+      b * c * m ≠ 0 →
+        (Summable fun k => ↑(w k)) →
+          (¬∃ A x,
+                ∀ (n : ℕ),
+                  a n =
+                    A * ↑((2 * n).choose n) *
+                      ∑ k ∈ Finset.range (n + 1),
+                        ↑((2 * k).choose k) ^ 2 * ↑((2 * (n - k)).choose (n - k)) * x ^ (n - k)) →
+            1 ≤ r →
+              r ≤ 3 →
+                (∀ i < r, 0 < d i) →
+                  (∀ i < r, ∀ j < r, i ≠ j → Irrational √(↑(d i) / ↑(d j))) →
+                    (∃ l,
+                        (∀ i < r, l i ≠ 0) ∧ ∑' (k : ℕ), ↑(w k) = (∑ i ∈ Finset.range r, ↑(l i) * √↑(d i)) / Real.pi) →
+                      ∃ D C e,
+                        (∀ i < r, D i = d i) ∧
+                          (∀ i < 3, 0 < D i) ∧
+                            (∀ i < r, C i ≠ 0) ∧
+                              (∀ i < r, (e i = 1 ∨ e i = -1) ∧ (¬IsSquare (d i) → e i = -1)) ∧
+                                (r = 1 → e 0 = 1 → C 1 = 0 ∧ C 2 = 0) ∧
+                                  ∀ (p : ℕ),
+                                    Nat.Prime p →
+                                      3 < p →
+                                        ¬↑p ∣ m * ∏ i ∈ Finset.range r, ↑(d i) →
+                                          (∀ i < 3, ¬p ∣ (C i).den) →
+                                            ∃ u v,
+                                              ¬↑p ∣ v ∧
+                                                (∑ k ∈ Finset.range p, w k -
+                                                      ↑p *
+                                                        ∑ i ∈ Finset.range 3,
+                                                          C i * ↑(jacobiSym ((if i < r then e i else 1) * ↑(D i)) p)) *
+                                                    ↑v =
+                                                  ↑p ^ 2 * ↑u;
+this : Prop
+exit code 0
+--- command: lake env lean -DwarningAsError=true Proof.lean
+have this :=
+  ¬∀ (a : ℕ → ℤ) (b c m : ℤ) (r : ℕ) (d : ℕ → ℕ),
+      let w := fun k => (↑b * ↑k + ↑c) * ↑(a k) / ↑m ^ k;
+      b * c * m ≠ 0 →
+        (Summable fun k => ↑(w k)) →
+          (¬∃ A x,
+                ∀ (n : ℕ),
+                  a n =
+                    A * ↑((2 * n).choose n) *
+                      ∑ k ∈ Finset.range (n + 1),
+                        ↑((2 * k).choose k) ^ 2 * ↑((2 * (n - k)).choose (n - k)) * x ^ (n - k)) →
+            1 ≤ r →
+              r ≤ 3 →
+                (∀ i < r, 0 < d i) →
+                  (∀ i < r, ∀ j < r, i ≠ j → Irrational √(↑(d i) / ↑(d j))) →
+                    (∃ l,
+                        (∀ i < r, l i ≠ 0) ∧ ∑' (k : ℕ), ↑(w k) = (∑ i ∈ Finset.range r, ↑(l i) * √↑(d i)) / Real.pi) →
+                      ∃ D C e,
+                        (∀ i < r, D i = d i) ∧
+                          (∀ i < 3, 0 < D i) ∧
+                            (∀ i < r, C i ≠ 0) ∧
+                              (∀ i < r, (e i = 1 ∨ e i = -1) ∧ (¬IsSquare (d i) → e i = -1)) ∧
+                                (r = 1 → e 0 = 1 → C 1 = 0 ∧ C 2 = 0) ∧
+                                  ∀ (p : ℕ),
+                                    Nat.Prime p →
+                                      3 < p →
+                                        ¬↑p ∣ m * ∏ i ∈ Finset.range r, ↑(d i) →
+                                          (∀ i < 3, ¬p ∣ (C i).den) →
+                                            ∃ u v,
+                                              ¬↑p ∣ v ∧
+                                                (∑ k ∈ Finset.range p, w k -
+                                                      ↑p *
+                                                        ∑ i ∈ Finset.range 3,
+                                                          C i * ↑(jacobiSym ((if i < r then e i else 1) * ↑(D i)) p)) *
+                                                    ↑v =
+                                                  ↑p ^ 2 * ↑u;
+this : Prop
+'result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+--- SHA-256
+60e31a36c2ab08846815cb53c2fe26ed834b2b9e7c95ed60876a96e1c7e5fcf9  Spec.lean
+8461b8bf37235d7abbf724182f30285324573c34b56062e1299757582361770a  Proof.lean
